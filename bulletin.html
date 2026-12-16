@@ -2,673 +2,864 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>선한목자교회 주일주보</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans KR -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: '#F8F7F3',
-            navy: '#1B365D',
-            navyDark: '#132847',
-            forest: '#2E5A44',
-            forestSoft: '#EEF5F1',
-            borderWarm: '#E8E4DC',
-          },
-          fontFamily: {
-            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>광주선한목자교회 모바일 주보</title>
   <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --navy: #1B365D;
+      --green: #2E5A44;
+      --gold: #B89352;
+      --text: #22262A;
+      --muted: #646E78;
+      --border: #E6E3DA;
+      --soft-navy: #EEF2F7;
+      --soft-green: #EDF4F0;
+      --soft-gold: #FBF6EC;
+      --base-size: 16px;
+    }
+
+    body.large-text {
+      --base-size: 19px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #EBE9E3;
-      color: #262A30;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      font-size: var(--base-size);
+      line-height: 1.65;
+      word-break: keep-all;
     }
 
-    /* 글자 크기 크게 보기 모드 */
-    .font-large {
-      font-size: 1.125rem;
-      line-height: 1.75;
-    }
-    .font-large .text-xs {
-      font-size: 0.9rem !important;
-    }
-    .font-large .text-sm {
-      font-size: 1.05rem !important;
-    }
-    .font-large .text-base {
-      font-size: 1.18rem !important;
-    }
-    .font-large .text-lg {
-      font-size: 1.3rem !important;
+    .app-container {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg);
+      padding-bottom: 48px;
     }
 
-    /* 탭 전환 애니메이션 */
+    /* 상단 헤더 */
+    .header {
+      background: linear-gradient(145deg, var(--navy) 0%, #244775 100%);
+      color: #FFFFFF;
+      padding: 16px 18px 22px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(27, 54, 93, 0.14);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .font-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    body.large-text .font-btn {
+      background: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .church-sub {
+      font-size: 0.8rem;
+      opacity: 0.82;
+      letter-spacing: 0.02em;
+    }
+
+    .bulletin-title {
+      margin: 4px 0 6px;
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .bulletin-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+
+    .meta-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* 상태 알림 바 (연동 확인용) */
+    .status-banner {
+      display: none;
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      background: #FFF4E5;
+      color: #7A4B00;
+      border: 1px solid #F3D5A5;
+    }
+
+    /* 탭 내비게이션 */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(248, 247, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
+      box-shadow: 0 3px 8px rgba(46, 90, 68, 0.22);
+    }
+
+    /* 콘텐츠 영역 */
+    .content-area {
+      padding: 14px 16px;
+    }
+
     .tab-panel {
       display: none;
-      animation: fadeIn 0.22s ease-out;
     }
+
     .tab-panel.active {
       display: block;
+      animation: fadeIn 0.2s ease;
     }
+
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--green);
+    }
+
+    /* 예배 순서 행 */
+    .order-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 4px;
+      border-bottom: 1px dashed #ECEAE2;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .order-left {
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .order-right {
+      text-align: right;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .stand-badge {
+      display: inline-block;
+      background: var(--soft-gold);
+      color: #8A6520;
+      border: 1px solid #E8D5AE;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* 봉사자 명단 */
+    .volunteer-row {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .volunteer-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 설교 노트 */
+    .sermon-hero {
+      background: var(--soft-navy);
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .sermon-hero-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 4px;
+    }
+
+    .sermon-hero-passage {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .question-box {
+      background: var(--soft-gold);
+      border: 1px solid #EBDAB8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #6B4E16;
+    }
+
+    .sermon-line {
+      margin: 7px 0;
+      padding-left: 2px;
+    }
+
+    .sermon-point {
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    .apply-box {
+      background: var(--soft-green);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+    }
+
+    .apply-label {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--green);
+      margin-right: 6px;
+    }
+
+    /* 개인 메모장 */
+    .memo-area {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      background: #FCFBF8;
+      resize: vertical;
+      color: var(--text);
+    }
+
+    .memo-area:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #FFFFFF;
+    }
+
+    .memo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .memo-clear-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    /* 교회 소식 */
+    .news-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #F0EEE7;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .news-tag {
+      display: inline-block;
+      background: var(--soft-green);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+
+    .news-text {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    a.tel-link {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* 로딩 */
+    .loading-box {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px 16px 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center">
-
-  <!-- 모바일 웹앱 컨테이너 (최대 480px) -->
-  <div id="app-container" class="w-full max-w-[480px] min-h-screen bg-ivory shadow-2xl flex flex-col relative">
-
-    <!-- 상단 헤더 -->
-    <header class="bg-navy text-white px-5 pt-6 pb-5 relative overflow-hidden">
-      <!-- 은은한 배경 원형 포인트 -->
-      <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
-      <div class="absolute right-6 -bottom-12 w-24 h-24 rounded-full bg-forest/30 pointer-events-none"></div>
-
-      <div class="flex items-start justify-between relative z-10 gap-2">
-        <div>
-          <p class="text-[11px] tracking-wider text-white/75 font-medium">대한예수교장로회 광주선한목자교회</p>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">선한목자교회 주일주보</h1>
-        </div>
-
-        <!-- 글자 크기 토글 버튼 -->
-        <button
-          id="font-toggle-btn"
-          type="button"
-          aria-label="글자 크기 조절"
-          class="shrink-0 flex items-center gap-1 bg-white/15 hover:bg-white/25 active:scale-95 transition text-white text-xs font-medium px-3 py-1.5 rounded-full border border-white/20"
-        >
-          <span id="font-toggle-label">가+ 크게</span>
-        </button>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-top">
+        <a href="./index.html" class="home-btn">← 홈으로</a>
+        <button id="fontToggleBtn" class="font-btn" type="button">가+ 크게</button>
       </div>
-
-      <!-- 발행 호수 및 날짜 배지 -->
-      <div class="mt-3.5 flex flex-wrap items-center gap-2 relative z-10">
-        <span id="bulletin-issue-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-forest text-white shadow-sm">
-          제2호 · 2026.01.11
-        </span>
+      <div class="church-sub">대한예수교장로회 광주선한목자교회</div>
+      <h1 id="bulletinTitle" class="bulletin-title">주보를 불러오는 중...</h1>
+      <div class="bulletin-meta">
+        <span id="bulletinDate" class="meta-badge">날짜 확인 중</span>
+        <span id="bulletinIssue" class="meta-badge" style="display:none;"></span>
       </div>
     </header>
 
-    <!-- 상단 3개 탭 바 (Sticky) -->
-    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderWarm shadow-sm">
-      <div class="grid grid-cols-3 text-center" role="tablist">
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-tab="worship"
-          class="tab-btn py-3.5 text-sm font-bold text-navy border-b-2 border-navy transition-colors"
-        >
-          예배순서
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-tab="sermon"
-          class="tab-btn py-3.5 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-navy transition-colors"
-        >
-          설교노트
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-tab="news"
-          class="tab-btn py-3.5 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-navy transition-colors"
-        >
-          교회소식
-        </button>
-      </div>
+    <div id="statusBanner" class="status-banner"></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="worship" role="tab">예배순서</button>
+      <button class="tab-btn" data-tab="sermon" role="tab">설교노트</button>
+      <button class="tab-btn" data-tab="news" role="tab">교회소식</button>
     </nav>
 
-    <!-- 메인 콘텐츠 영역 -->
-    <main id="main-content" class="flex-1 px-4 py-5 space-y-4">
-      <!-- 탭 1: 예배순서 -->
-      <section id="tab-worship" class="tab-panel active space-y-4"></section>
+    <main class="content-area">
+      <div id="loadingBox" class="loading-box">
+        <div class="spinner"></div>
+        <div>최신 주보를 가져오고 있습니다...</div>
+      </div>
 
-      <!-- 탭 2: 설교노트 -->
-      <section id="tab-sermon" class="tab-panel space-y-4"></section>
-
-      <!-- 탭 3: 교회소식 -->
-      <section id="tab-news" class="tab-panel space-y-3.5"></section>
+      <section id="panel-worship" class="tab-panel active"></section>
+      <section id="panel-sermon" class="tab-panel"></section>
+      <section id="panel-news" class="tab-panel"></section>
     </main>
 
-    <!-- 하단 푸터 -->
-    <footer class="mt-auto px-5 py-6 text-center border-t border-borderWarm bg-[#F2F0EA]">
-      <p class="text-xs font-medium text-navy/85">
-        광주선한목자교회 · 광주광역시 북구 용봉택지로13번길 15-1
-      </p>
-      <p class="text-[11px] text-gray-400 mt-1">
-        매주 주일 오전 10시 50분 주일공동체 예배
-      </p>
+    <footer class="footer">
+      광주광역시 북구 용봉택지로13번길 15-1 · 광주선한목자교회<br />
+      <span id="updatedInfo"></span>
     </footer>
-
   </div>
 
   <script>
     // =========================================================================
-    // [자동 연동 설정]
-    // Google Apps Script(GAS) 웹앱 배포 URL을 아래에 입력하면
-    // 구글 드라이브 최신 주보(JSON)를 자동으로 불러와 화면에 표시합니다.
-    // 비어 있거나 네트워크 오류 시 하단의 2026.01.11 샘플 데이터가 표시됩니다.
+    // [여기에 입력] Apps Script '배포 관리'에서 복사한 웹 앱 URL을 넣어주세요!
     // =========================================================================
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwCSAE3Ce1v5jpE5yXb5JiJn9Qhz5TTja7vny7-hydnkXgxMmTWzC1oBNEiecbnUMti/exec';
 
-    // 기본 샘플 데이터 (2026.01.11 제2호 선한목자교회 주보)
-    const SAMPLE_BULLETIN_DATA = {
-      title: '제2호 · 2026.01.11',
-      worship: {
-        time: '오전 10:50',
-        note: '*표는 일어서서',
-        items: [
-          { order: '경배와 찬양', detail: '', leader: '다함께', stand: false, highlight: false },
-          { order: '예배로의 초대', detail: '', leader: '인도자', stand: false, highlight: false },
-          { order: '여는 찬양', detail: '찬송가 21장', leader: '다함께', stand: true, highlight: false },
-          { order: '신앙고백', detail: '사도신경', leader: '다함께', stand: false, highlight: false },
-          { order: '참회기도', detail: '', leader: '다함께', stand: false, highlight: false },
-          { order: '찬양', detail: '찬송가 342장', leader: '다함께', stand: false, highlight: false },
-          { order: '공동체 기도', detail: '', leader: '김미라', stand: false, highlight: false },
-          { order: '공동체 소식', detail: '', leader: '인도자', stand: false, highlight: false },
-          { order: '성경봉독', detail: '막 1:12~13', leader: '박미선', stand: false, highlight: false },
-          { order: '말씀', detail: '“시험을 받으시다”', leader: '정요한 목사', stand: false, highlight: true },
-          { order: '침묵 & 기도', detail: '', leader: '다함께', stand: false, highlight: false },
-          { order: '성찬예식', detail: '찬송가 227장', leader: '다함께', stand: false, highlight: false },
-          { order: '결단찬양', detail: '말씀 앞에서', leader: '다함께', stand: true, highlight: false },
-          { order: '축도', detail: '', leader: '정요한 목사', stand: false, highlight: false },
-          { order: '말씀나눔', detail: '그룹별 모임', leader: '다함께', stand: false, highlight: false },
-        ],
-      },
-      volunteers: [
-        { date: '1/11', prayer: '김미라', reading: '박미선', cleaning: '10일 다같이', isCurrent: true },
-        { date: '1/18', prayer: '김반', reading: '박삼영', cleaning: '-', isCurrent: false },
-        { date: '1/25', prayer: '김선영', reading: '박수진', cleaning: '24일 다같이', isCurrent: false },
-        { date: '2/1', prayer: '김시온', reading: '박건희', cleaning: '-', isCurrent: false },
-      ],
-      sermon: {
-        title: '시험을 받으시다',
-        scripture: '막 1:12~13',
-        preacher: '정요한 목사',
-        question: 'Q. 언제 유혹을 느끼나? 언제 유혹에 약하나?',
-        outline: [
-          {
-            heading: '1. 왜 시험 받으셨나',
-            subItems: ['하나님의 계획', '준비의 과정'],
-          },
-          {
-            heading: '2. 세 가지 시험',
-            subItems: ['떡 (육신의 정욕)', '뛰어내리라 (안목의 정욕)', '권세와 영광 (이생의 자랑)'],
-          },
-          {
-            heading: '3. 말씀으로 승리',
-            subItems: [],
-          },
-        ],
-        applications: [
-          {
-            badge: '기억하기',
-            text: '"지금 겪고 있는 시험은 나를 무너뜨리기 위함이 아니라, 하나님의 사람으로 빚어가시는 \'거룩한 훈련의 과정\'임을 기억하십시오."',
-          },
-          {
-            badge: '구하기',
-            text: '"눈앞의 떡과 화려한 성공을 좇게 만드는 세상의 유혹 앞에서, 하나님의 뜻을 올바로 분별할 지혜와 말씀으로 맞서 싸울 담대함을 구하십시오."',
-          },
-          {
-            badge: '고백하기',
-            text: '"나는 떡으로만 사는 존재가 아니요, 하나님의 말씀으로 사는 자녀입니다. 나를 사랑하시는 예수님의 능력으로 나는 넉넉히 이깁니다!"',
-          },
-        ],
-      },
-      news: [
+    // URL이 비어있거나 불러오기에 실패할 때 보여줄 기본(예비) 주보 데이터
+    const FALLBACK_BULLETIN = {
+      title: '제 48호 2026.12.13 주보',
+      date: '2026.12.13',
+      issue: '제 48호',
+      updatedAt: '2026.12.13',
+      sections: [
         {
-          category: '인사',
-          highlight: true,
-          items: ['선한목자교회 주일공동체 예배에 참여한 모든 분들을 환영하고 축복합니다.'],
-        },
-        {
-          category: '안내 및 등록',
-          highlight: false,
+          title: '예배 순서',
           items: [
-            '선한목자교회에 방문하신 분들을 환영합니다. 예배 후 공동체에 대한 안내나 신앙 상담을 원하시는 분은 담임목사에게 말씀해 주세요.',
-            '등록은 예배를 8주 참석하시고 새가족 교육(풍삶초) 수료 후 가능합니다.',
-          ],
+            '경배와 찬양 : 다 함께',
+            '신앙고백 : 사도신경 / 다 함께',
+            '고백의 찬양 : 다 함께',
+            '공동체 기도 : 김반',
+            '공동체 소식 : 인도자',
+            '성경봉독 : 계 1:1~6 / 박건희',
+            '말씀 : “우리를 향한 사랑의 편지” / 정요한 목사',
+            '침묵 & 기도 : 다 함께',
+            '* 결단 찬양 : 부르심 그 영원한 소망 / 다 함께',
+            '축도 : 정요한 목사'
+          ]
         },
         {
-          category: '예배 공지',
-          highlight: false,
+          title: '봉사자 명단 안내',
           items: [
-            '예배 후 말씀 나눔 모임(전체 모임) 있습니다.',
-            '다음 주 예배는 열린 예배로 드립니다.',
-            '오전 10시 45분에 찬양 시작합니다.',
-          ],
+            '12/13 | 기도: 김반 | 성경봉독: 박건희',
+            '12/20 | 기도: 김선영 | 성경봉독: 박미선 | 청소: 19일 인영, 안나그룹',
+            '12/27 | 기도: 김시온 | 성경봉독: 박삼영',
+            '1/3 | 기도: 김예닮 | 성경봉독: 박수진 | 청소: 2일 연비, 대한그룹'
+          ]
         },
         {
-          category: '공동체 공지',
-          highlight: false,
-          items: ['청소년 꿈마실 캠프 참석 (1.12~15 / 부여청소년수련원)'],
-        },
-        {
-          category: '신약통독 & 아침묵상',
-          highlight: false,
+          title: '설교 노트',
           items: [
-            '2026년 신약성경을 통독합니다. (밴드 배부 자료 참조)',
-            '온라인 아침 묵상을 시작합니다. (월~금 아침 6:30~7:00, 공휴일 제외 / 네이버웨일)',
-          ],
+            '설교 제목: 우리를 향한 사랑의 편지',
+            '성경 본문: 요한계시록 1:1~6',
+            'Q. 우리 공동체는 얼마나 성경적이며 건강한 공동체일까요?',
+            '1. 요한계시록에 대한 오해',
+            '2. 에베소 교회',
+            '3. 빌라델비아 교회',
+            '4. 라오디게아 교회',
+            '[나눔 질문] 1. 오늘 말씀을 듣고, 생각하게 하시는 공동체의 모습은?',
+            '[나눔 질문] 2. 성경적이고 건강한 공동체를 위하여 오늘 하나님이 내게 주시는 말씀은?',
+            '기억하기: 하나님이 세우시고 하나님이 주인 되시는 교회는 사랑으로 시작되고, 사랑으로 유지되며, 사랑으로 완성되는 교회입니다.',
+            '구하기: 성령 하나님이 오늘 우리 교회에 주시는 말씀을 함께 받아 하나님을 사랑하고, 서로를 사랑하는 공동체가 되게 하소서.'
+          ]
         },
         {
-          category: '기부금 영수증',
-          highlight: false,
-          items: ['기부금 영수증 신청해 주세요.'],
-          phone: {
-            label: '안나 집사 · 010-5509-5696',
-            tel: '010-5509-5696',
-          },
-        },
-      ],
+          title: '교회 소식',
+          items: [
+            '[인사] 선한목자교회 주일 공동체 예배에 참여한 모든 분들을 환영하고 축복합니다.',
+            '[예배공지] 1. 오늘 예배는 열린예배로 드립니다.
+2. 12월 25일 11시 성탄 감사 예배드립니다. 예배 후 이웃과 함께하는 성탄축하 파티합니다.
+3. 12월 31일(목) 저녁 8시 송구영신예배 드립니다.',
+            '[공동체 공지] 1. 마니또 매칭을 위한 2027년 소망과 기도제목을 작성해 주세요.
+2. 이번 주 마니또 매칭합니다. 25일 성탄예배 때 마니또 발표 및 선물 교환합니다. (선물은 1만원 내외, 20일 주일까지 포장 후 마니또 이름을 적어 내주세요.)',
+            '[2027년 함께 나아가는 공동체] 1. 공동체 함께 성경 읽기 (Bible55)
+2. 목장예배 (3개월 임시 목장예배를 위한 10명 모집)
+3. 공동체 헌금 (건축헌금 및 선교헌금 작정)'
+          ]
+        }
+      ]
     };
 
-    // XSS 방지를 위한 간단한 HTML 이스케이프 헬퍼
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
+    // 글자 크기 조절 기능
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+    if (localStorage.getItem('gs_bulletin_large') === '1') {
+      document.body.classList.add('large-text');
+      fontToggleBtn.textContent = '가- 보통';
+    }
+    fontToggleBtn.addEventListener('click', () => {
+      const isLarge = document.body.classList.toggle('large-text');
+      fontToggleBtn.textContent = isLarge ? '가- 보통' : '가+ 크게';
+      localStorage.setItem('gs_bulletin_large', isLarge ? '1' : '0');
+    });
+
+    // 탭 전환 기능
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // HTML 이스케이프 + 전화번호 자동 링크
+    function formatTextWithLinks(text) {
+      const escaped = String(text || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/>/g, '&gt;');
+      return escaped.replace(/(010-\d{3,4}-\d{4})/g, '<a class="tel-link" href="tel:$1">$1</a>');
     }
 
-    // 1. 예배순서 & 봉사자 명단 렌더링
-    function renderWorshipTab(worship, volunteers) {
-      const container = document.getElementById('tab-worship');
-      const itemsHtml = (worship.items || [])
-        .map((item, idx) => {
-          const num = String(idx + 1).padStart(2, '0');
-          const standMark = item.stand ? '<span class="text-forest font-bold mr-0.5">*</span>' : '';
-          const detailHtml = item.detail
-            ? item.highlight
-              ? `<span class="ml-1.5 font-bold text-navy">${escapeHtml(item.detail)}</span>`
-              : `<span class="ml-1.5 text-xs text-forest bg-forestSoft px-2 py-0.5 rounded-md font-medium">${escapeHtml(item.detail)}</span>`
-            : '';
-
-          const rowClass = item.highlight
-            ? 'px-5 py-3.5 bg-forestSoft/80 border-y border-forest/20 flex items-center justify-between gap-2'
-            : 'px-5 py-3 flex items-center justify-between gap-2';
-
-          const leaderClass = item.highlight
-            ? 'text-xs font-bold text-navy shrink-0'
-            : item.leader === '다함께' || item.leader === '인도자'
-            ? 'text-xs text-gray-500 shrink-0'
-            : 'text-xs font-semibold text-navy shrink-0';
-
-          return `
-            <li class="${rowClass}">
-              <div class="flex items-baseline gap-2.5">
-                <span class="text-xs font-semibold ${item.highlight || item.stand ? 'text-forest' : 'text-gray-400'} w-4">${num}</span>
-                <div>
-                  <span class="${item.highlight ? 'font-bold text-navy' : 'font-medium text-gray-800'}">${standMark}${escapeHtml(item.order)}</span>
-                  ${detailHtml}
-                </div>
-              </div>
-              <span class="${leaderClass}">${escapeHtml(item.leader)}</span>
-            </li>
-          `;
-        })
-        .join('');
-
-      const volunteerRowsHtml = (volunteers || [])
-        .map((v) => {
-          const trClass = v.isCurrent ? 'bg-forestSoft/70 font-semibold text-navy' : 'text-gray-700';
-          return `
-            <tr class="${trClass}">
-              <td class="py-2.5 px-2">${escapeHtml(v.date)}</td>
-              <td class="py-2.5 px-2">${escapeHtml(v.prayer)}</td>
-              <td class="py-2.5 px-2">${escapeHtml(v.reading)}</td>
-              <td class="py-2.5 px-2 ${v.cleaning === '-' ? 'text-gray-400' : ''}">${escapeHtml(v.cleaning)}</td>
-            </tr>
-          `;
-        })
-        .join('');
-
-      container.innerHTML = `
-        <!-- 예배순서 카드 -->
-        <div class="bg-white rounded-2xl border border-borderWarm shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-borderWarm flex flex-wrap items-center justify-between gap-2 bg-[#FCFBF8]">
-            <div class="flex items-center gap-2">
-              <span class="w-1.5 h-4 rounded-full bg-forest inline-block"></span>
-              <h2 class="text-base font-bold text-navy">주일공동체 예배</h2>
-              <span class="text-[11px] font-semibold text-forest bg-forestSoft px-2 py-0.5 rounded-full border border-forest/15">
-                ${escapeHtml(worship.time || '오전 10:50')}
-              </span>
-            </div>
-            <span class="text-xs text-gray-500 font-medium">${escapeHtml(worship.note || '*표는 일어서서')}</span>
-          </div>
-          <ul class="divide-y divide-gray-100 text-sm">
-            ${itemsHtml}
-          </ul>
-        </div>
-
-        <!-- 봉사자 명단 안내 카드 -->
-        <div class="bg-white rounded-2xl border border-borderWarm shadow-sm overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-borderWarm bg-[#FCFBF8]">
-            <h3 class="text-sm font-bold text-navy flex items-center gap-2">
-              <span class="w-1.5 h-3.5 rounded-full bg-forest inline-block"></span>
-              봉사자 명단 안내
-            </h3>
-          </div>
-          <div class="p-4">
-            <div class="overflow-x-auto">
-              <table class="w-full text-center text-xs sm:text-sm border-collapse">
-                <thead>
-                  <tr class="bg-ivory text-navy font-semibold border-y border-borderWarm">
-                    <th class="py-2.5 px-2">날짜</th>
-                    <th class="py-2.5 px-2">기도</th>
-                    <th class="py-2.5 px-2">성경봉독</th>
-                    <th class="py-2.5 px-2">청소 (토 2시)</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100">
-                  ${volunteerRowsHtml}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
+    // 섹션 제목에 따라 어느 탭에 넣을지 자동 분류
+    function classifySection(title) {
+      const t = (title || '').replace(/\s+/g, '');
+      if (t.includes('예배') || t.includes('순서') || t.includes('봉사')) return 'worship';
+      if (t.includes('설교') || t.includes('말씀') || t.includes('노트') || t.includes('나눔')) return 'sermon';
+      return 'news';
     }
 
-    // 2. 설교노트 렌더링 및 localStorage 메모 연동
-    function renderSermonTab(sermon, issueTitle) {
-      const container = document.getElementById('tab-sermon');
+    // 예배순서 카드 렌더링
+    function renderWorshipCard(section) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const title = document.createElement('h2');
+      title.className = 'card-title';
+      title.textContent = section.title;
+      card.appendChild(title);
 
-      const outlineHtml = (sermon.outline || [])
-        .map((section) => {
-          const subHtml =
-            section.subItems && section.subItems.length > 0
-              ? `<ul class="mt-1.5 space-y-1 text-gray-700 pl-3">
-                  ${section.subItems
-                    .map(
-                      (sub) => `
-                    <li class="flex items-center gap-2">
-                      <span class="w-1.5 h-1.5 rounded-full bg-forest/70 shrink-0"></span>
-                      <span>${escapeHtml(sub)}</span>
-                    </li>`
-                    )
-                    .join('')}
-                </ul>`
-              : '';
+      const isVolunteer = (section.title || '').includes('봉사');
 
-          return `
-            <li class="bg-ivory/80 rounded-xl p-3.5 border border-borderWarm/60">
-              <p class="font-bold text-navy">${escapeHtml(section.heading)}</p>
-              ${subHtml}
-            </li>
-          `;
-        })
-        .join('');
-
-      const badgeStyles = [
-        'text-navy bg-navy/10',
-        'text-forest bg-forestSoft',
-        'text-amber-800 bg-amber-50',
-      ];
-
-      const applicationsHtml = (sermon.applications || [])
-        .map((app, idx) => {
-          const style = badgeStyles[idx % badgeStyles.length];
-          return `
-            <div class="bg-white rounded-2xl border border-borderWarm p-4 shadow-sm">
-              <span class="inline-block text-xs font-bold ${style} px-2.5 py-0.5 rounded-full mb-2">
-                ${escapeHtml(app.badge)}
-              </span>
-              <p class="text-sm text-gray-700 leading-relaxed break-keep">
-                ${escapeHtml(app.text)}
-              </p>
-            </div>
-          `;
-        })
-        .join('');
-
-      container.innerHTML = `
-        <!-- 설교 헤더 카드 -->
-        <div class="bg-navy text-white rounded-2xl p-5 shadow-sm relative overflow-hidden">
-          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-forest/30 pointer-events-none"></div>
-          <span class="inline-block text-[11px] font-semibold tracking-wider text-white/90 bg-forest px-2.5 py-0.5 rounded-full mb-2">
-            주일 말씀
-          </span>
-          <h2 class="text-xl font-bold tracking-tight">“${escapeHtml(sermon.title)}”</h2>
-          <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85">
-            <span>본문: ${escapeHtml(sermon.scripture)}</span>
-            <span>·</span>
-            <span>설교: ${escapeHtml(sermon.preacher)}</span>
-          </div>
-        </div>
-
-        <!-- 나눔 질문 박스 -->
-        ${
-          sermon.question
-            ? `<div class="bg-forestSoft border border-forest/25 rounded-2xl p-4">
-                <p class="text-xs font-bold text-forest mb-1">나눔 질문</p>
-                <p class="text-sm font-semibold text-navy leading-relaxed break-keep">
-                  ${escapeHtml(sermon.question)}
-                </p>
-              </div>`
-            : ''
-        }
-
-        <!-- 설교 개요 카드 -->
-        <div class="bg-white rounded-2xl border border-borderWarm shadow-sm p-5">
-          <h3 class="text-sm font-bold text-navy flex items-center gap-2 mb-3">
-            <span class="w-1.5 h-3.5 rounded-full bg-forest inline-block"></span>
-            설교 개요
-          </h3>
-          <ol class="space-y-3 text-sm text-gray-800">
-            ${outlineHtml}
-          </ol>
-        </div>
-
-        <!-- 삶의 적용 카드 3종 -->
-        <div class="space-y-3">
-          <h3 class="text-sm font-bold text-navy px-1 flex items-center gap-2">
-            <span class="w-1.5 h-3.5 rounded-full bg-forest inline-block"></span>
-            삶의 적용
-          </h3>
-          ${applicationsHtml}
-        </div>
-
-        <!-- 나의 말씀 메모 (localStorage 자동 저장) -->
-        <div class="bg-white rounded-2xl border border-borderWarm shadow-sm p-5">
-          <div class="flex items-center justify-between mb-2">
-            <label for="sermon-memo" class="text-sm font-bold text-navy flex items-center gap-2">
-              <span class="w-1.5 h-3.5 rounded-full bg-forest inline-block"></span>
-              나의 말씀 메모
-            </label>
-            <span id="memo-status" class="text-[11px] text-gray-400">자동 저장</span>
-          </div>
-          <textarea
-            id="sermon-memo"
-            rows="4"
-            placeholder="예배 중 마음에 와닿은 말씀이나 기도 제목을 자유롭게 적어보세요..."
-            class="w-full rounded-xl border border-borderWarm bg-ivory/60 p-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:bg-white transition resize-y"
-          ></textarea>
-        </div>
-      `;
-
-      // 메모 자동 저장 이벤트 연결
-      initSermonMemo(issueTitle);
-    }
-
-    function initSermonMemo(issueTitle) {
-      const memoTextarea = document.getElementById('sermon-memo');
-      const memoStatus = document.getElementById('memo-status');
-      if (!memoTextarea || !memoStatus) return;
-
-      const safeKey = 'gshepherd_memo_' + (issueTitle || 'default').replace(/\s+/g, '');
-
-      try {
-        const saved = localStorage.getItem(safeKey);
-        if (saved) memoTextarea.value = saved;
-
-        let timer = null;
-        memoTextarea.addEventListener('input', () => {
-          memoStatus.textContent = '저장 중...';
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            localStorage.setItem(safeKey, memoTextarea.value);
-            memoStatus.textContent = '자동 저장됨 ✓';
-          }, 350);
+      if (isVolunteer) {
+        (section.items || []).forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'volunteer-row';
+          row.innerHTML = formatTextWithLinks(item);
+          card.appendChild(row);
         });
-      } catch (e) {
-        memoStatus.textContent = '임시 메모 모드';
-      }
-    }
+      } else {
+        const ul = document.createElement('ul');
+        ul.className = 'order-list';
+        (section.items || []).forEach(raw => {
+          const li = document.createElement('li');
+          li.className = 'order-item';
+          let text = String(raw || '').replace(/^[•\-]\s*/, '').trim();
+          const isStand = text.startsWith('*');
+          if (isStand) text = text.replace(/^\*\s*/, '');
 
-    // 3. 교회소식 렌더링
-    function renderNewsTab(newsList) {
-      const container = document.getElementById('tab-news');
-
-      container.innerHTML = (newsList || [])
-        .map((card) => {
-          const isHighlight = card.highlight;
-          const wrapperClass = isHighlight
-            ? 'bg-forestSoft border border-forest/25 rounded-2xl p-5'
-            : 'bg-white rounded-2xl border border-borderWarm shadow-sm p-5';
-
-          const items = card.items || [];
-          let bodyHtml = '';
-
-          if (items.length === 1) {
-            bodyHtml = `<p class="text-sm text-gray-800 leading-relaxed break-keep">${escapeHtml(items[0])}</p>`;
-          } else if (items.length > 1) {
-            bodyHtml = `<ol class="space-y-2 text-sm text-gray-700 leading-relaxed break-keep list-decimal list-inside">
-              ${items.map((text) => `<li>${escapeHtml(text)}</li>`).join('')}
-            </ol>`;
+          const colonIdx = text.indexOf(':');
+          if (colonIdx > -1) {
+            const left = text.slice(0, colonIdx).trim();
+            const right = text.slice(colonIdx + 1).trim();
+            li.innerHTML = `
+              <span class="order-left">${isStand ? '<span class="stand-badge">일어서서</span>' : ''}${formatTextWithLinks(left)}</span>
+              <span class="order-right">${formatTextWithLinks(right)}</span>
+            `;
+          } else {
+            li.innerHTML = `<span class="order-left">${isStand ? '<span class="stand-badge">일어서서</span>' : ''}${formatTextWithLinks(text)}</span>`;
           }
-
-          const phoneHtml = card.phone
-            ? `<div class="mt-3">
-                <a
-                  href="tel:${escapeHtml(card.phone.tel)}"
-                  class="inline-flex items-center gap-2 text-xs font-semibold text-forest bg-forestSoft hover:bg-forest/15 active:scale-95 px-3.5 py-2 rounded-xl border border-forest/20 transition"
-                >
-                  <span>📞 ${escapeHtml(card.phone.label)}</span>
-                </a>
-              </div>`
-            : '';
-
-          return `
-            <div class="${wrapperClass}">
-              <h3 class="text-sm font-bold text-navy flex items-center gap-2 mb-2.5">
-                ${isHighlight ? '' : '<span class="w-1.5 h-3.5 rounded-full bg-forest inline-block"></span>'}
-                ${escapeHtml(card.category)}
-              </h3>
-              ${bodyHtml}
-              ${phoneHtml}
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    // 전체 주보 데이터 렌더링
-    function renderBulletin(data) {
-      const badgeEl = document.getElementById('bulletin-issue-badge');
-      if (badgeEl && data.title) {
-        badgeEl.textContent = data.title;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
       }
-      renderWorshipTab(data.worship || SAMPLE_BULLETIN_DATA.worship, data.volunteers || SAMPLE_BULLETIN_DATA.volunteers);
-      renderSermonTab(data.sermon || SAMPLE_BULLETIN_DATA.sermon, data.title);
-      renderNewsTab(data.news || SAMPLE_BULLETIN_DATA.news);
+      return card;
     }
 
-    // GAS API 호출 또는 샘플 데이터 폴백
-    async function loadBulletinData() {
-      if (!GAS_API_URL || !GAS_API_URL.trim()) {
-        renderBulletin(SAMPLE_BULLETIN_DATA);
+    // 설교노트 카드 렌더링
+    function renderSermonCard(section) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const title = document.createElement('h2');
+      title.className = 'card-title';
+      title.textContent = section.title;
+      card.appendChild(title);
+
+      let sermonTitle = '';
+      let sermonPassage = '';
+      const otherLines = [];
+
+      (section.items || []).forEach(raw => {
+        const line = String(raw || '').trim();
+        if (!line) return;
+        if (/^설교\s*제목\s*:/.test(line)) {
+          sermonTitle = line.replace(/^설교\s*제목\s*:\s*/, '');
+        } else if (/^성경\s*본문\s*:/.test(line)) {
+          sermonPassage = line.replace(/^성경\s*본문\s*:\s*/, '');
+        } else {
+          otherLines.push(line);
+        }
+      });
+
+      if (sermonTitle || sermonPassage) {
+        const hero = document.createElement('div');
+        hero.className = 'sermon-hero';
+        hero.innerHTML = `
+          ${sermonTitle ? `<p class="sermon-hero-title">“${formatTextWithLinks(sermonTitle)}”</p>` : ''}
+          ${sermonPassage ? `<p class="sermon-hero-passage">📖 ${formatTextWithLinks(sermonPassage)}</p>` : ''}
+        `;
+        card.appendChild(hero);
+      }
+
+      otherLines.forEach(line => {
+        if (/^(Q\.|\[나눔\s*질문\])/.test(line)) {
+          const box = document.createElement('div');
+          box.className = 'question-box';
+          box.innerHTML = formatTextWithLinks(line);
+          card.appendChild(box);
+        } else if (/^(기억하기|구하기|고백하기)\s*:/.test(line)) {
+          const idx = line.indexOf(':');
+          const label = line.slice(0, idx).trim();
+          const body = line.slice(idx + 1).trim();
+          const box = document.createElement('div');
+          box.className = 'apply-box';
+          box.innerHTML = `<span class="apply-label">✦ ${formatTextWithLinks(label)}</span>${formatTextWithLinks(body)}`;
+          card.appendChild(box);
+        } else if (/^\d+\.\s*/.test(line)) {
+          const p = document.createElement('p');
+          p.className = 'sermon-line sermon-point';
+          p.innerHTML = formatTextWithLinks(line);
+          card.appendChild(p);
+        } else {
+          const p = document.createElement('p');
+          p.className = 'sermon-line';
+          p.innerHTML = formatTextWithLinks(line);
+          card.appendChild(p);
+        }
+      });
+
+      return card;
+    }
+
+    // 개인 설교 메모 카드 렌더링
+    function renderMemoCard(memoKey) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h2 class="card-title">나의 설교 메모</h2>
+        <textarea id="personalMemo" class="memo-area" placeholder="예배 중 마음에 와닿은 말씀이나 기도 제목을 자유롭게 적어보세요. 이 기기에 자동 저장됩니다."></textarea>
+        <div class="memo-footer">
+          <span id="memoStatus">자동 저장 준비됨</span>
+          <button id="memoClearBtn" class="memo-clear-btn" type="button">메모 지우기</button>
+        </div>
+      `;
+
+      setTimeout(() => {
+        const textarea = document.getElementById('personalMemo');
+        const status = document.getElementById('memoStatus');
+        const clearBtn = document.getElementById('memoClearBtn');
+        if (!textarea) return;
+
+        textarea.value = localStorage.getItem(memoKey) || '';
+        textarea.addEventListener('input', () => {
+          localStorage.setItem(memoKey, textarea.value);
+          status.textContent = '방금 자동 저장됨 ✓';
+        });
+        clearBtn.addEventListener('click', () => {
+          if (confirm('작성한 메모를 모두 지우시겠습니까?')) {
+            textarea.value = '';
+            localStorage.removeItem(memoKey);
+            status.textContent = '메모가 삭제되었습니다';
+          }
+        });
+      }, 0);
+
+      return card;
+    }
+
+    // 교회소식 카드 렌더링
+    function renderNewsCard(section) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const title = document.createElement('h2');
+      title.className = 'card-title';
+      title.textContent = section.title;
+      card.appendChild(title);
+
+      (section.items || []).forEach(raw => {
+        const text = String(raw || '').replace(/^[•\-]\s*/, '').trim();
+        if (!text) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'news-item';
+
+        const tagMatch = text.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
+        if (tagMatch) {
+          wrap.innerHTML = `
+            <div class="news-tag">${formatTextWithLinks(tagMatch[1])}</div>
+            <p class="news-text">${formatTextWithLinks(tagMatch[2])}</p>
+          `;
+        } else {
+          wrap.innerHTML = `<p class="news-text">${formatTextWithLinks(text)}</p>`;
+        }
+        card.appendChild(wrap);
+      });
+
+      return card;
+    }
+
+    // 전체 주보 화면 그리기
+    function renderBulletin(data) {
+      document.getElementById('loadingBox').style.display = 'none';
+      document.getElementById('bulletinTitle').textContent = data.title || '광주선한목자교회 주보';
+      document.getElementById('bulletinDate').textContent = data.date || data.updatedAt || '주일 예배';
+
+      const issueEl = document.getElementById('bulletinIssue');
+      if (data.issue) {
+        issueEl.textContent = data.issue;
+        issueEl.style.display = 'inline-block';
+      } else {
+        issueEl.style.display = 'none';
+      }
+
+      if (data.updatedAt) {
+        document.getElementById('updatedInfo').textContent = `최근 업데이트: ${data.updatedAt}`;
+      }
+
+      const panels = {
+        worship: document.getElementById('panel-worship'),
+        sermon: document.getElementById('panel-sermon'),
+        news: document.getElementById('panel-news')
+      };
+      panels.worship.innerHTML = '';
+      panels.sermon.innerHTML = '';
+      panels.news.innerHTML = '';
+
+      const sections = Array.isArray(data.sections) ? data.sections : [];
+      sections.forEach(sec => {
+        const tabKey = classifySection(sec.title);
+        if (tabKey === 'worship') {
+          panels.worship.appendChild(renderWorshipCard(sec));
+        } else if (tabKey === 'sermon') {
+          panels.sermon.appendChild(renderSermonCard(sec));
+        } else {
+          panels.news.appendChild(renderNewsCard(sec));
+        }
+      });
+
+      // 설교노트 탭 하단에 개인 메모장 추가
+      const memoKey = 'gs_memo_' + (data.date || data.title || 'default');
+      panels.sermon.appendChild(renderMemoCard(memoKey));
+
+      // 비어 있는 탭 안내 문구
+      if (!panels.worship.children.length) {
+        panels.worship.innerHTML = '<div class="card"><p>등록된 예배 순서가 없습니다.</p></div>';
+      }
+      if (!panels.news.children.length) {
+        panels.news.innerHTML = '<div class="card"><p>등록된 교회 소식이 없습니다.</p></div>';
+      }
+    }
+
+    // 상태 배너 표시
+    function showBanner(msg) {
+      const banner = document.getElementById('statusBanner');
+      banner.textContent = msg;
+      banner.style.display = 'block';
+    }
+
+    // Apps Script에서 최신 주보 불러오기
+    async function loadBulletin() {
+      if (!GAS_API_URL || GAS_API_URL.includes('여기에_')) {
+        showBanner('현재 샘플 주보를 표시 중입니다. bulletin.html 상단의 GAS_API_URL에 웹 앱 주소를 입력해 주세요.');
+        renderBulletin(FALLBACK_BULLETIN);
         return;
       }
 
       try {
-        const response = await fetch(GAS_API_URL.trim());
-        if (!response.ok) throw new Error('API 응답 오류');
-        const json = await response.json();
-        if (json.error || !json.worship) throw new Error(json.error || '데이터 형식 오류');
-        renderBulletin(json);
+        const sep = GAS_API_URL.includes('?') ? '&' : '?';
+        const res = await fetch(GAS_API_URL + sep + 't=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow'
+        });
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data.error) {
+          throw new Error(data.error);
+        }
+        if (!Array.isArray(data.sections) || data.sections.length === 0) {
+          throw new Error('주보 섹션 데이터가 비어 있습니다.');
+        }
+
+        renderBulletin(data);
       } catch (err) {
-        console.warn('GAS API 연동 실패, 샘플 데이터로 표시합니다:', err);
-        renderBulletin(SAMPLE_BULLETIN_DATA);
+        console.error('주보 불러오기 실패:', err);
+        showBanner('최신 주보 연결에 실패하여 예비 주보를 표시합니다. (' + err.message + ')');
+        renderBulletin(FALLBACK_BULLETIN);
       }
     }
 
-    // UI 인터랙션 초기화 (탭 전환, 글자 크기 토글)
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. 탭 전환
-      const tabButtons = document.querySelectorAll('.tab-btn');
-      const tabPanels = document.querySelectorAll('.tab-panel');
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const targetId = 'tab-' + btn.getAttribute('data-tab');
-
-          tabButtons.forEach((b) => {
-            b.classList.remove('text-navy', 'font-bold', 'border-navy');
-            b.classList.add('text-gray-500', 'font-medium', 'border-transparent');
-            b.setAttribute('aria-selected', 'false');
-          });
-
-          btn.classList.remove('text-gray-500', 'font-medium', 'border-transparent');
-          btn.classList.add('text-navy', 'font-bold', 'border-navy');
-          btn.setAttribute('aria-selected', 'true');
-
-          tabPanels.forEach((panel) => {
-            panel.classList.toggle('active', panel.id === targetId);
-          });
-
-          if (window.scrollY > 130) {
-            window.scrollTo({ top: 110, behavior: 'smooth' });
-          }
-        });
-      });
-
-      // 2. 글자 크기 토글
-      const fontToggleBtn = document.getElementById('font-toggle-btn');
-      const fontToggleLabel = document.getElementById('font-toggle-label');
-      const mainContent = document.getElementById('main-content');
-      let isLargeFont = false;
-
-      fontToggleBtn.addEventListener('click', () => {
-        isLargeFont = !isLargeFont;
-        mainContent.classList.toggle('font-large', isLargeFont);
-        fontToggleLabel.textContent = isLargeFont ? '가 보통' : '가+ 크게';
-      });
-
-      // 3. 주보 데이터 로드
-      loadBulletinData();
-    });
+    document.addEventListener('DOMContentLoaded', loadBulletin);
   </script>
 </body>
 </html>
