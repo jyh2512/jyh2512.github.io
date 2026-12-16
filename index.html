@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>광주선한목자교회 | 처음 오시는 분을 위한 안내 (광주 북구 용봉동)</title>
+  <meta name="description" content="광주광역시 북구 용봉동 대한예수교장로회(통합) 광주선한목자교회입니다. 인생의 질문을 품고 찾아오는 분들을 위한 찾는이 중심의 열린 공간, 주일예배 오전 10:50." />
+  <meta name="keywords" content="광주선한목자교회, 선한목자교회, 광주 북구 교회, 용봉동 교회, 대한예수교장로회 통합, 정요한 목사, 처음 가는 교회" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph (카카오톡·문자·SNS 공유 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="광주선한목자교회 | 처음 오시는 분을 위한 안내" />
+  <meta property="og:description" content="인생의 질문을 품고 찾아오는 분들을 따뜻하게 맞이합니다. 매주 주일 오전 10:50 · 광주 북구 용봉동" />
+  <meta property="og:image" content="images/hero.jpg" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <!-- Structured Data (구글·네이버 검색용 교회 정보) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "광주선한목자교회",
+    "alternateName": "Gwangju Good Shepherd Presbyterian Church",
+    "description": "대한예수교장로회(통합) 소속, 찾는이 중심의 열린 가족 공동체",
+    "telephone": "+82-10-6636-9191",
+    "url": "http://www.gschurch.co.kr/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "용봉택지로 13번길 15-1",
+      "addressLocality": "북구",
+      "addressRegion": "광주광역시",
+      "postalCode": "61108",
+      "addressCountry": "KR"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F3EFE9;
+      --bg-page: #FAF8F5;
+      --accent: #2D5A47;
+      --accent-dark: #214335;
+      --accent-soft: #EAF1ED;
+      --ink: #1F2421;
+      --muted: #5F6862;
+      --border: #E9E4DC;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-canvas);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    .page-shell {
+      background-color: var(--bg-page);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(31, 36, 33, 0.08);
+    }
+    @media (max-width: 639px) {
+      body { background-color: var(--bg-page); }
+      .page-shell { max-width: 100%; box-shadow: none; }
+    }
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.24s ease;
+    }
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-body > div { overflow: hidden; }
+    .faq-chevron { transition: transform 0.24s ease; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      transform: translateY(20px);
+      transition: transform 0.24s ease;
+    }
+    .modal-backdrop[data-open="true"] .modal-sheet {
+      transform: translateY(0);
+    }
+    .toast {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast[data-show="true"] {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2D5A47] selection:text-white">
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E9E4DC] px-4 py-3 flex items-center justify-between">
+      <a href="#sec-hero" class="flex items-center gap-2 text-left min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-[#2D5A47] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </span>
+        <div class="truncate">
+          <p class="text-[15px] font-bold leading-tight text-[#1F2421] truncate">광주선한목자교회</p>
+          <p class="text-[11px] text-[#5F6862] leading-tight truncate">대한예수교장로회(통합)</p>
+        </div>
+      </a>
+      <a href="#sec-faq" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#EAF1ED] text-[#2D5A47] hover:bg-[#dce8e1] transition shrink-0">
+        처음 오시나요?
+      </a>
+    </header>
+
+    <main class="pb-28">
+      <!-- 1. Hero -->
+      <section id="sec-hero" class="relative">
+        <div class="relative h-[310px] w-full overflow-hidden">
+          <img src="images/hero.jpg" alt="광주선한목자교회 환영 공간" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1A241E]/90 via-[#1A241E]/45 to-black/15"></div>
+
+          <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-[11px] font-semibold text-[#2D5A47] shadow-sm">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>대한예수교장로회(통합)</span>
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-sm text-[10.5px] font-medium text-white/95">
+              광주 북구 용봉동
+            </span>
+          </div>
+
+          <div class="absolute bottom-5 left-4 right-4 text-white">
+            <p class="text-xs font-medium text-white/85 mb-1.5 tracking-wide">찾는이 중심의 열린 공간</p>
+            <h1 class="text-[23px] font-bold leading-[1.35] tracking-tight mb-2">
+              인생의 질문을 품고 찾아오는 분들을 따뜻하게 맞이합니다.
+            </h1>
+            <p class="text-[13px] text-white/85 leading-relaxed">
+              꾸밈이나 가식 없이 있는 모습 그대로, 진실한 교제와 참된 위로를 누리는 가족 공동체입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-4 -mt-3 relative z-10">
+          <div class="bg-white rounded-2xl border border-[#E9E4DC] p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-[#5F6862] pb-3 mb-3 border-b border-[#F1ECE4]">
+              <div class="flex items-center gap-1.5 font-medium text-[#1F2421]">
+                <i data-lucide="clock" class="w-4 h-4 text-[#2D5A47]"></i>
+                <span>주일 공동체 예배</span>
+              </div>
+              <div class="font-semibold text-[#1F2421]">매주 일요일 오전 10:50</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="#sec-faq" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#2D5A47] text-white text-[13px] font-semibold hover:bg-[#214335] transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>첫 방문 안내</span>
+              </a>
+              <a href="#sec-visit" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F4F1EB] text-[#1F2421] text-[13px] font-semibold hover:bg-[#EAE4DB] transition">
+                <i data-lucide="map-pin" class="w-4 h-4 text-[#2D5A47]"></i>
+                <span>오시는 길</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 30-Second Intro -->
+      <section id="sec-intro" class="px-4 pt-8">
+        <div class="mb-4">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#2D5A47] mb-1">30초 만에 알아보는 선한목자교회</p>
+          <h2 class="text-[20px] font-bold text-[#1F2421] leading-snug">한 사람의 진정한 변화를 귀하게 여깁니다</h2>
+          <p class="text-[13px] text-[#5F6862] mt-1">화려함이나 숫자보다, 복음 안에서 하나님·나·이웃·세상과 건강하게 살아가는 가족 공동체를 꿈꿉니다.</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="bg-white rounded-2xl border border-[#E9E4DC] p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EAF1ED] text-[#2D5A47] flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-[15px] font-bold text-[#1F2421]">찾는이 중심의 열린 공간</h3>
+              <p class="text-[13px] text-[#5F6862] leading-relaxed mt-0.5">
+                인생의 의미와 진리에 대해 진지한 질문을 품고 답을 찾는 분들을 부담 없이 섬기고 환영합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E9E4DC] p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#FBF4EB] text-[#B47434] flex items-center justify-center shrink-0">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-[15px] font-bold text-[#1F2421]">꾸밈없는 진실한 가족 공동체</h3>
+              <p class="text-[13px] text-[#5F6862] leading-relaxed mt-0.5">
+                가식 없이 있는 모습 그대로를 용납하고, 주일 예배 후 소그룹 말씀 나눔으로 서로의 삶을 따뜻하게 품습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E9E4DC] p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#EEF2FA] text-[#3B5B9A] flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-[15px] font-bold text-[#1F2421]">균형 있는 성장과 일상의 변화</h3>
+              <p class="text-[13px] text-[#5F6862] leading-relaxed mt-0.5">
+                교회 안의 은혜에 머물지 않고, 가정과 일터에서 나를 건강하게 사랑하며 이웃과 세상을 섬기는 삶을 배워 갑니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pastor Welcome -->
+        <div class="mt-4 bg-[#2D5A47] text-white rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                <i data-lucide="user-round" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <p class="text-[11px] text-white/75">목회자 인사말</p>
+                <p class="text-[15px] font-bold">담임목사 정요한</p>
+              </div>
+            </div>
+            <span class="text-[10.5px] px-2 py-0.5 rounded-full bg-white/15 text-white/90 shrink-0">원로목사 김준봉</span>
+          </div>
+          <p class="text-[13px] leading-relaxed text-white/95">
+            “진실한 교제와 변혁의 소망이 있는 선한목자교회에 오신 것을 환영합니다. 우리 교회는 영적인 안식과 진리를 갈급해하는 모든 분을 위한 ‘찾는이 중심의 열린 공간’이 되기를 소망합니다. 외형적인 화려함이나 숫자보다 한 영혼의 진정한 변화를 귀하게 여기며, 누구나 오셔서 살아있는 예배와 참된 위로를 경험하시길 바랍니다.”
+          </p>
+          <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-[11.5px] text-white/80">
+            <span>하나님나라복음 DNA 네트워크 동역교회</span>
+            <span class="font-medium text-white">정요한 목사 올림</span>
+          </div>
+        </div>
+
+        <!-- First Step Path -->
+        <div class="mt-4 bg-white rounded-2xl border border-[#E9E4DC] p-4">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#2D5A47] mb-1">처음 오신 분을 위한 첫걸음</p>
+          <h3 class="text-[15px] font-bold text-[#1F2421] mb-2">천천히 알아가실 수 있어요</h3>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2]">
+              <span class="inline-block text-[10px] font-bold text-[#2D5A47] mb-0.5">STEP 1</span>
+              <p class="text-xs font-bold text-[#1F2421]">편하게 예배</p>
+              <p class="text-[10.5px] text-[#5F6862] mt-0.5">8주간 부담 없이</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2]">
+              <span class="inline-block text-[10px] font-bold text-[#2D5A47] mb-0.5">STEP 2</span>
+              <p class="text-xs font-bold text-[#1F2421]">1:1 만남</p>
+              <p class="text-[10.5px] text-[#5F6862] mt-0.5">풍성한 삶으로의 초대</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2]">
+              <span class="inline-block text-[10px] font-bold text-[#2D5A47] mb-0.5">STEP 3</span>
+              <p class="text-xs font-bold text-[#1F2421]">가족 서약</p>
+              <p class="text-[10.5px] text-[#5F6862] mt-0.5">공동체와 함께</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FAQ -->
+      <section id="sec-faq" class="px-4 pt-9">
+        <div class="mb-3.5">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#2D5A47] mb-1">첫 방문 Q&amp;A</p>
+          <h2 class="text-[20px] font-bold text-[#1F2421] leading-snug">오시기 전에 가장 궁금한 것들</h2>
+          <p class="text-[13px] text-[#5F6862] mt-1">교회가 처음이거나 오랜만이신 분들이 자주 묻는 질문입니다.</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2.5" id="faq-filters">
+          <button type="button" data-cat="all" class="faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1F2421] text-white transition">전체</button>
+          <button type="button" data-cat="worship" class="faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E9E4DC] text-[#5F6862] hover:text-[#1F2421] transition">예배 · 복장</button>
+          <button type="button" data-cat="burden" class="faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E9E4DC] text-[#5F6862] hover:text-[#1F2421] transition">헌금 · 등록</button>
+          <button type="button" data-cat="practical" class="faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E9E4DC] text-[#5F6862] hover:text-[#1F2421] transition">나눔 · 문의</button>
+        </div>
+
+        <div id="faq-list" class="space-y-2"></div>
+      </section>
+
+      <!-- 4. Worship Preview -->
+      <section id="sec-preview" class="px-4 pt-9">
+        <div class="mb-4">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#2D5A47] mb-1">미리 보는 예배와 말씀</p>
+          <h2 class="text-[20px] font-bold text-[#1F2421] leading-snug">주일 예배를 먼저 만나보세요</h2>
+          <p class="text-[13px] text-[#5F6862] mt-1">선한목자교회의 설교와 예배 분위기를 미리 살펴보실 수 있습니다.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E9E4DC] overflow-hidden shadow-sm">
+          <div class="relative h-44 w-full overflow-hidden">
+            <img src="images/worship.jpg" alt="광주선한목자교회 예배 공간" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-[11px] font-semibold text-white">
+              주일 설교 · 말씀
+            </span>
+            <div class="absolute bottom-3 left-3.5 right-3.5 text-white">
+              <p class="text-[14px] font-bold leading-snug">우리를 향한 사랑의 편지 (계 1:1~6)</p>
+              <p class="text-[11.5px] text-white/85 mt-0.5">정요한 목사 · 주일 공동체 예배</p>
+            </div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <span class="text-xs text-[#5F6862]">지난 주일 설교 전체를 보실 수 있어요</span>
+            <!-- 실제 유튜브 채널 주소가 준비되면 아래 href를 YOUTUBE_URL로 교체하세요 -->
+            <a href="http://www.gschurch.co.kr/bbs/board.php?bo_table=2010" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#2D5A47] hover:underline shrink-0 ml-2">설교 보기 ›</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Visit & Directions -->
+      <section id="sec-visit" class="px-4 pt-9">
+        <div class="mb-4">
+          <p class="text-[11px] font-bold tracking-wider uppercase text-[#2D5A47] mb-1">오시는 길 · 문의</p>
+          <h2 class="text-[20px] font-bold text-[#1F2421] leading-snug">편하게 찾아오세요</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E9E4DC] p-4 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#2D5A47] mt-0.5 shrink-0"></i>
+              <div>
+                <p class="text-[14px] font-bold text-[#1F2421] leading-snug">광주광역시 북구 용봉택지로 13번길 15-1</p>
+                <p class="text-xs text-[#5F6862] mt-0.5">광주 북구 용봉동 (우편번호 61108)</p>
+              </div>
+            </div>
+            <button type="button" id="copy-address-btn" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#F4F1EB] text-[11.5px] font-semibold text-[#1F2421] hover:bg-[#EAE4DB] transition">
+              주소 복사
+            </button>
+          </div>
+
+          <!-- Real Map App Links -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%9A%A9%EB%B4%89%ED%83%9D%EC%A7%80%EB%A1%9C%2013%EB%B2%88%EA%B8%B8%2015-1" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl border border-[#E9E4DC] bg-[#FAF8F5] hover:bg-[#EAF1ED] transition text-center">
+              <span class="block text-xs font-bold text-[#03A94D]">NAVER 지도</span>
+              <span class="block text-[11px] text-[#5F6862] mt-0.5">길 찾기 바로 열기</span>
+            </a>
+            <a href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%9A%A9%EB%B4%89%ED%83%9D%EC%A7%80%EB%A1%9C%2013%EB%B2%88%EA%B8%B8%2015-1" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl border border-[#E9E4DC] bg-[#FAF8F5] hover:bg-[#FBF4EB] transition text-center">
+              <span class="block text-xs font-bold text-[#B38600]">카카오맵</span>
+              <span class="block text-[11px] text-[#5F6862] mt-0.5">길 찾기 바로 열기</span>
+            </a>
+          </div>
+
+          <div class="rounded-xl bg-[#FAF8F5] border border-[#EFEAE2] p-3.5 flex items-start gap-2.5">
+            <i data-lucide="car" class="w-4 h-4 text-[#2D5A47] mt-0.5 shrink-0"></i>
+            <div class="text-xs leading-relaxed text-[#464F4A]">
+              <p class="font-bold text-[#1F2421] mb-0.5">방문 안내</p>
+              <p>예배 시작 10분 전(오전 10:40경) 도착하시면 여유롭게 자리 잡으실 수 있습니다. 처음 오시는 길이나 주차가 궁금하시면 언제든 편하게 연락해 주세요.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 text-xs text-[#5F6862]">
+            <a href="tel:010-6636-9191" class="flex items-center gap-1.5 font-semibold text-[#1F2421] hover:text-[#2D5A47]">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-[#2D5A47]"></i>
+              <span>010-6636-9191</span>
+              <span class="text-[11px] font-normal text-[#5F6862]">(담임목사 정요한)</span>
+            </a>
+            <a href="sms:010-6636-9191" class="px-2.5 py-1 rounded-lg bg-[#EAF1ED] text-[#2D5A47] font-semibold">문자 문의</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="px-4 pt-9 pb-4">
+        <div class="rounded-2xl border border-dashed border-[#D6CFC3] bg-white/70 p-4 text-center">
+          <p class="text-xs font-semibold text-[#1F2421] mb-1">선한목자교회 가족이신가요?</p>
+          <p class="text-[11.5px] text-[#5F6862] mb-3">주보, 기존 홈페이지, 온라인 헌금 안내는 성도 전용 공간에 따로 모아 두었습니다.</p>
+          <button type="button" id="open-members-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4F1EB] text-xs font-semibold text-[#1F2421] hover:bg-[#EAE4DB] transition">
+            <i data-lucide="door-open" class="w-3.5 h-3.5 text-[#2D5A47]"></i>
+            <span>교인용 소통 공간 보기</span>
+          </button>
+        </div>
+
+        <div class="mt-6 text-center text-[11px] text-[#7A827D] space-y-1">
+          <p class="font-semibold text-[#5F6862]">광주선한목자교회 · 대한예수교장로회(통합)</p>
+          <p>Gwangju Good Shepherd Presbyterian Church</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <nav aria-label="빠른 실행 메뉴" class="fixed bottom-0 left-0 right-0 z-30 max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-[#E9E4DC] px-3 py-2.5 grid grid-cols-3 gap-2 shadow-[0_-6px_20px_rgba(31,36,33,0.06)]">
+      <button type="button" id="bar-time-btn" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#FAF8F5] transition text-[#1F2421]">
+        <i data-lucide="clock" class="w-4 h-4 text-[#2D5A47] mb-0.5"></i>
+        <span class="text-[11.5px] font-semibold">예배 시간</span>
+      </button>
+      <a href="#sec-visit" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-[#FAF8F5] transition text-[#1F2421]">
+        <i data-lucide="navigation" class="w-4 h-4 text-[#2D5A47] mb-0.5"></i>
+        <span class="text-[11.5px] font-semibold">길 찾기</span>
+      </a>
+      <button type="button" id="bar-contact-btn" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#2D5A47] hover:bg-[#214335] transition text-white shadow-sm">
+        <i data-lucide="message-circle" class="w-4 h-4 mb-0.5"></i>
+        <span class="text-[11.5px] font-bold">문의하기</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Worship Times -->
+  <div id="modal-times" class="modal-backdrop fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-times-title">
+    <div class="modal-sheet bg-white w-full max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EFEAE2]">
+        <h3 id="modal-times-title" class="text-[17px] font-bold text-[#1F2421]">예배 및 모임 시간</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-[#F4F1EB] flex items-center justify-center text-[#1F2421]" aria-label="닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="py-4 space-y-4">
+        <div>
+          <p class="text-xs font-bold text-[#2D5A47] mb-2">주일 공동체 예배 (일요일)</p>
+          <div class="p-3.5 rounded-xl bg-[#EAF1ED]/70 border border-[#2D5A47]/20 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-[#1F2421]">주일 공동체 예배 <span class="text-[10.5px] font-semibold px-1.5 py-0.5 rounded bg-[#2D5A47] text-white ml-1">첫 방문 추천</span></p>
+              <p class="text-xs text-[#5F6862] mt-0.5">예배 후 따뜻한 교제와 말씀 나눔 모임이 이어집니다</p>
+            </div>
+            <span class="text-sm font-bold text-[#2D5A47] shrink-0">오전 10:50</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-[#2D5A47] mb-2">주중 기도 · 묵상 모임</p>
+          <div class="rounded-xl border border-[#EFEAE2] divide-y divide-[#EFEAE2] text-xs">
+            <div class="flex justify-between p-3"><span class="font-medium text-[#1F2421]">수요기도회</span><span class="text-[#5F6862]">매주 수요일 오후 7:30</span></div>
+            <div class="flex justify-between p-3"><span class="font-medium text-[#1F2421]">새벽기도회</span><span class="text-[#5F6862]">월–금 오전 5:30</span></div>
+            <div class="flex justify-between p-3"><span class="font-medium text-[#1F2421]">온라인 아침묵상</span><span class="text-[#5F6862]">월–금 오전 6:30</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact -->
+  <div id="modal-contact" class="modal-backdrop fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title">
+    <div class="modal-sheet bg-white w-full max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EFEAE2]">
+        <h3 id="modal-contact-title" class="text-[17px] font-bold text-[#1F2421]">편하게 문의해 주세요</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-[#F4F1EB] flex items-center justify-center text-[#1F2421]" aria-label="닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="py-4 space-y-2.5 text-xs">
+        <p class="text-[#5F6862] leading-relaxed mb-3">방문 전 궁금한 점이나 신앙 상담이 필요하실 때, 편한 방법으로 연락해 주세요.</p>
+        <a href="sms:010-6636-9191" class="w-full py-3 px-4 rounded-xl bg-[#2D5A47] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#214335] transition">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <span>문자로 가볍게 물어보기 (010-6636-9191)</span>
+        </a>
+        <a href="tel:010-6636-9191" class="w-full py-3 px-4 rounded-xl bg-[#F4F1EB] text-[#1F2421] font-bold flex items-center justify-center gap-2 hover:bg-[#EAE4DB] transition">
+          <i data-lucide="phone" class="w-4 h-4 text-[#2D5A47]"></i>
+          <span>전화 연결 (담임목사 정요한)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Existing Members Space -->
+  <div id="modal-members" class="modal-backdrop fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4" data-open="false" role="dialog" aria-modal="true" aria-labelledby="modal-members-title">
+    <div class="modal-sheet bg-white w-full max-w-[420px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#EFEAE2]">
+        <h3 id="modal-members-title" class="text-[17px] font-bold text-[#1F2421]">성도 전용 소통 공간</h3>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-[#F4F1EB] flex items-center justify-center text-[#1F2421]" aria-label="닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="py-4 space-y-2.5 text-xs text-[#5F6862]">
+        <a href="http://www.gschurch.co.kr/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2] flex items-center justify-between hover:bg-[#EAF1ED] transition">
+          <span class="font-semibold text-[#1F2421]">기존 교회 홈페이지 (주보 · 설교)</span>
+          <span class="text-[#2D5A47] font-semibold">열기 ›</span>
+        </a>
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#EFEAE2] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#1F2421]">온라인 헌금 계좌</span>
+            <button type="button" id="copy-account-btn" class="px-2 py-0.5 rounded bg-white border border-[#E2DDD4] text-[11px] font-semibold text-[#2D5A47] hover:bg-[#EAF1ED] transition">계좌 복사</button>
+          </div>
+          <p class="text-[12px] font-medium text-[#1F2421]">농협 605-01-369006 (예금주: 선한목자교회)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast fixed bottom-20 left-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1F2421] text-white text-xs font-medium shadow-lg whitespace-nowrap" data-show="false" role="status" aria-live="polite">
+    복사되었습니다.
+  </div>
+
+  <script>
+    (function () {
+      const faqData = [
+        { id: 'faq-1', cat: 'worship', q: '교회에 한 번도 안 가봤는데, 혼자 가도 괜찮나요?', a: '물론입니다. 광주선한목자교회는 인생과 신앙에 질문을 품은 분들을 위한 ‘찾는이 중심의 열린 공간’입니다. 성경책이 없거나 예배 순서를 모르셔도 화면 안내를 따라 편안하게 함께하실 수 있습니다.' },
+        { id: 'faq-2', cat: 'worship', q: '옷은 어떻게 입고 가야 하나요?', a: '정장이나 격식을 갖출 필요는 전혀 없습니다. 평소 주말에 편안히 외출하실 때 입는 청바지, 티셔츠, 운동화 등 가장 편한 복장으로 오시면 됩니다.' },
+        { id: 'faq-3', cat: 'burden', q: '헌금은 꼭 내야 하나요?', a: '전혀 내지 않으셔도 됩니다. 헌금은 교회에 정착한 성도들이 감사한 마음으로 드리는 것이며, 처음 오신 분께는 헌금을 절대 부담 드리지 않습니다.' },
+        { id: 'faq-4', cat: 'burden', q: '처음 가면 바로 등록하라고 하나요?', a: '아니요, 억지로 등록을 권하지 않습니다. 먼저 8주 정도 편하게 주일 예배를 경험해 보신 뒤, 마음이 열리실 때 1:1 만남(‘풍성한 삶으로의 초대’)을 통해 천천히 공동체 가족으로 함께하실 수 있습니다.' },
+        { id: 'faq-5', cat: 'practical', q: '주일 예배는 몇 시에 시작하고, 끝나고 무엇을 하나요?', a: '매주 일요일 오전 10시 50분에 시작합니다. 예배 후에는 그룹별로 모여 오늘 들은 말씀을 삶과 연결해 나누는 따뜻한 교제 시간이 이어집니다. 처음 오신 분은 원하실 때 편하게 참여하거나 먼저 귀가하셔도 괜찮습니다.' },
+        { id: 'faq-6', cat: 'practical', q: '방문 전 미리 물어보고 싶은 게 있으면 어떻게 하나요?', a: '하단의 ‘문의하기’ 버튼이나 담임목사 연락처(010-6636-9191)로 편하게 문자나 전화를 주시면 길 안내부터 예배 분위기까지 친절히 안내해 드립니다.' }
+      ];
+
+      let activeFaqCat = 'all';
+      let openFaqId = 'faq-1';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.setAttribute('data-show', 'true');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.setAttribute('data-show', 'false'), 2400);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.setAttribute('data-open', 'true');
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.setAttribute('data-open', 'false'));
+      }
+
+      function renderFaq() {
+        const list = document.getElementById('faq-list');
+        const filtered = activeFaqCat === 'all' ? faqData : faqData.filter((i) => i.cat === activeFaqCat);
+        list.innerHTML = filtered.map((item) => {
+          const isOpen = openFaqId === item.id;
+          return `
+            <div class="faq-item bg-white rounded-2xl border border-[#E9E4DC] overflow-hidden" data-id="${item.id}" data-open="${isOpen}">
+              <button type="button" class="faq-toggle w-full text-left px-4 py-3.5 flex items-center justify-between gap-3" aria-expanded="${isOpen}">
+                <span class="text-[13.5px] font-bold text-[#1F2421] leading-snug">${item.q}</span>
+                <svg class="faq-chevron w-4 h-4 text-[#5F6862] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-body"><div><p class="px-4 pb-4 text-[13px] text-[#5F6862] leading-relaxed border-t border-[#F4F1EB] pt-3">${item.a}</p></div></div>
+            </div>`;
+        }).join('');
+      }
+
+      document.getElementById('bar-time-btn').addEventListener('click', () => openModal('modal-times'));
+      document.getElementById('bar-contact-btn').addEventListener('click', () => openModal('modal-contact'));
+      document.getElementById('open-members-btn').addEventListener('click', () => openModal('modal-members'));
+
+      document.querySelectorAll('.close-modal-btn').forEach((btn) => btn.addEventListener('click', closeAllModals));
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }));
+
+      document.getElementById('faq-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-filter-btn');
+        if (!btn) return;
+        activeFaqCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.faq-filter-btn').forEach((b) => {
+          const active = b.getAttribute('data-cat') === activeFaqCat;
+          b.className = active
+            ? 'faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1F2421] text-white transition'
+            : 'faq-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E9E4DC] text-[#5F6862] hover:text-[#1F2421] transition';
+        });
+        const first = faqData.find((i) => activeFaqCat === 'all' || i.cat === activeFaqCat);
+        openFaqId = first ? first.id : null;
+        renderFaq();
+      });
+
+      document.getElementById('faq-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-toggle');
+        if (!btn) return;
+        const id = btn.closest('.faq-item').getAttribute('data-id');
+        openFaqId = openFaqId === id ? null : id;
+        renderFaq();
+      });
+
+      document.getElementById('copy-address-btn').addEventListener('click', () => copyText('광주광역시 북구 용봉택지로 13번길 15-1', '주소가 복사되었습니다.'));
+      document.getElementById('copy-account-btn').addEventListener('click', () => copyText('농협 605-01-369006', '헌금 계좌번호가 복사되었습니다.'));
+
+      renderFaq();
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
